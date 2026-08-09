@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="ArgonMD.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   inkscape:export-filename="ArgonMD.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="1.2938725"
+     inkscape:cx="297.55637"
+     inkscape:cy="665.83069"
+     inkscape:window-width="2408"
+     inkscape:window-height="1440"
+     inkscape:window-x="1028"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <circle
+       style="fill:#389826;fill-opacity:1;stroke-width:1.32089;stroke-dasharray:1.39795, 4.19382;stroke-dashoffset:0"
+       id="path1858-6"
+       cx="149.64619"
+       cy="157.95724"
+       r="21" />
+    <circle
+       style="fill:#cb3c33;fill-opacity:1;stroke-width:1.32089;stroke-dasharray:1.39795, 4.19382;stroke-dashoffset:0"
+       id="path1858-3"
+       cx="122.21911"
+       cy="110.24603"
+       r="21" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge1-2"
+       d="M 184.43577,71.169344 149.90081,103.93371"
+       id="path1091" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge1-3"
+       d="m 184.43577,71.169344 3.27951,128.048646"
+       id="path1093" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge1-5"
+       d="M 184.43577,71.169344 56.773682,65.595638"
+       id="path1095" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge2-4"
+       d="m 149.90081,103.93371 3.27951,128.04865"
+       id="path1097" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge2-6"
+       d="M 149.90081,103.93371 22.238721,98.360009"
+       id="path1099" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge3-4"
+       d="m 187.71528,199.21799 -34.53496,32.76437"
+       id="path1101" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:4,8;stroke-dashoffset:0"
+       inkscape:label="Edge3-7"
+       d="M 187.71528,199.21799 60.053188,193.64429"
+       id="path1103" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge4-8"
+       d="M 153.18032,231.98236 25.518227,226.40866"
+       id="path1105" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge5-6"
+       d="M 56.773682,65.595638 22.238721,98.360009"
+       id="path1107" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:4,8;stroke-dashoffset:0"
+       inkscape:label="Edge5-7"
+       d="M 56.773682,65.595638 60.053188,193.64429"
+       id="path1109" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:none"
+       inkscape:label="Edge6-8"
+       d="M 22.238721,98.360009 25.518227,226.40866"
+       id="path1111" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-dasharray:4,8;stroke-dashoffset:0"
+       inkscape:label="Edge7-8"
+       d="M 60.053188,193.64429 25.518227,226.40866"
+       id="path1113" />
+    <circle
+       style="fill:#4063d8;fill-opacity:1;stroke-width:1.32089;stroke-dasharray:1.39795, 4.19382;stroke-dashoffset:0"
+       id="path1858"
+       cx="56.853287"
+       cy="134.08292"
+       r="21" />
+    <circle
+       style="fill:#9558b2;fill-opacity:1;stroke-width:1.32089;stroke-dasharray:1.39795, 4.19382;stroke-dashoffset:0"
+       id="path1858-3-7"
+       cx="86.025345"
+       cy="194.24638"
+       r="21" />
+  </g>
+</svg>

@@ -1,0 +1,311 @@
+"""
+    Serial_02
+
+This module provides a serial code of ArgonMD.jl with full type stability.
+
+Coding style: indices in loop iterations
+- `i`: the i-th argon atom in the simulation box
+- `j`: the j-th argon atom in the simulation box
+- `k`: the k-th dimension in x, y, and z
+"""
+
+module Serial_02
+
+using Printf
+
+using ..ArgonMD: Logo
+using ..ArgonMD.Constants
+using ..ArgonMD.Utils
+
+export run_ArgonMD
+
+"""
+Headline: A short comment on this implementation.
+"""
+const Headline = raw"
+!
+! Serial_02: Serial code with full type stability
+!
+"
+
+"""
+ArAtom: An object for an argon atom.
+"""
+@kwdef struct ArAtom
+  mass::Float64        = K_m          # mass in atomic unit (or g·mol⁻¹)
+  pos::Vector{Float64} = zeros(K_xyz) # position in Ångstrom
+  vel::Vector{Float64} = zeros(K_xyz) # velocity in Ångstrom·fs⁻¹
+  acc::Vector{Float64} = zeros(K_xyz) # acceleration in Ångstrom·fs⁻²
+end
+
+"""
+MDsetup: An object for setting an MD simulation.
+"""
+@kwdef mutable struct MDsetup
+  #
+  # User input parameters
+  #
+  n_atoms::Int64   =     0 # total number of argon atoms
+  #
+  # Derived parameters for the MD simulation
+  #
+  len_box::Float64 =   0.0 # length of the simulation box in Ångstrom
+  #
+  # Hardcoded parameters for simplified MD setup
+  #
+  rcutoff::Float64 = K_CUT # cutoff radius in Ångstrom
+  delta_t::Float64 =   1.0 # MD time step in fs (1 fs = 10⁻¹⁵ sec)
+  n_steps::Int64   =     1 # number of MD steps
+  n_pstep::Int64   =     1 # print results for every `n_pstep` MD steps
+  savtraj::Bool    = false # save trajectory in xyz-format
+end
+
+"""
+Profiling: An object for profiling ArgonMD.jl.
+"""
+@kwdef mutable struct Profiling
+  kin::Int64    = -1 # walltime (in ns) for computing kinetic energy and temperature
+  pot::Int64    = -1 # walltime (in ns) for computing potential energy and acceleration
+  update::Int64 = -1 # walltime (in ns) for updating positions and velocities of atoms
+  mdstep::Int64 = -1 # walltime (in ns) for one MD step
+end
+
+"""
+    setup_box!(md_sim, argon_box)
+
+Set up an MD simulation box of argon atoms with initial positions and velocities.
+For verification of initial positions the minimal pairwise distance is returned.
+"""
+function setup_box!(md_sim, argon_box)
+  @printf("Setting up an MD simulation box ...\n")
+  #
+  # Set up the MD simulation box
+  #
+  n = md_sim.n_atoms
+  md_sim.len_box, pos = initialize_box(n)
+  resize!(argon_box, n)
+  for i in eachindex(argon_box)
+    argon_box[i] = ArAtom()
+  end
+  for (i, iatom) in enumerate(argon_box)
+    for k in 1:K_xyz
+      iatom.pos[k] = pos[(i - 1) * K_xyz + k]
+      iatom.vel[k] = 0.0
+      iatom.acc[k] = 0.0
+    end
+  end
+  #
+  # find the minimal pairwise distance
+  #
+  r_min = floatmax(Float64)
+  for (i, iatom) in enumerate(argon_box)
+    for (j, jatom) in enumerate(argon_box)
+      i ≤ j && continue
+      r = 0.0
+      for k in 1:K_xyz
+        d = iatom.pos[k] - jatom.pos[k]
+        r+= d * d
+      end
+      r_min = min(r, r_min)
+    end
+  end
+  return sqrt(r_min)
+end
+
+"""
+    pbc(x, a)
+
+Apply periodic boundary conditions so that argon atoms stay in the simulation box.
+
+More details in Molecular Modelling: Principles and Applications, A. R. Leach, 2001:
+- See 6.5.1 Periodic Boundary Conditions
+- See Appendix 6.4 Translating Particle Back into Central Box for Three Box Shapes
+"""
+@inline function pbc(x, a)
+  return x - a * round(x / a)
+end
+
+"""
+    calc_ekin_temp(md_sim, argon_box)
+
+Calculate the kinetic energy and temperature.
+
+Computational scaling: O(N), where N is the number of atoms.
+More details in Molecular Modelling: Principles and Applications, A. R. Leach, 2001:
+- See Eq. (7.41) in 7.4.1 Calculating the Temperature
+"""
+function calc_ekin_temp(md_sim, argon_box)
+  #
+  # Calculate the kinetic energy
+  #
+  ekin = 0.0
+  for iatom in argon_box
+    vv = 0.0
+    for k in 1:K_xyz
+      vv += iatom.vel[k] * iatom.vel[k]
+    end
+    ekin += iatom.mass * vv
+  end
+  ekin *= 0.25 * K_2mvv
+  #
+  # Calculate the temperature
+  #
+  nc    = 3.0 # number of constraints: 3 for simulation using PBCs
+  temp  = 2.0 * ekin / (K_Boltzmann * (3.0 * md_sim.n_atoms - nc))
+  return ekin, temp
+end
+
+"""
+    calc_epot_acc!(md_sim, argon_box)
+
+Calculate the potential energy and acceleration on argon atoms.
+
+Computational scaling: O(N²), where N is the number of atoms.
+Scaling factor may be slightly better due to the radius cutoff in computation.
+More details in Molecular Modelling: Principles and Applications, A. R. Leach, 2001:
+- See Eq. (4.63) in 4.10.3 Modelling Van der Waals Interactions
+"""
+function calc_epot_acc!(md_sim, argon_box)
+  #
+  # Calculate the potential energy and acceleration
+  #
+  epot = 0.0
+  d_ij = zeros(K_xyz) # distance between atoms i and j
+  for (i, iatom) in enumerate(argon_box)
+    for (j, jatom) in enumerate(argon_box)
+      i == j && continue # atoms i and j are the same
+      r2 = 0.0
+      for k in 1:K_xyz
+        d_ij[k] = pbc(iatom.pos[k] - jatom.pos[k], md_sim.len_box)
+        r2 += d_ij[k] * d_ij[k]
+      end
+      r = sqrt(r2)
+      r > md_sim.rcutoff && continue # use cutoff to skip distant atoms
+      # force between atoms i and j
+      f_ij  = -4.0 * K_ε * (-12.0 * K_σ^12 / r^13 + 6.0 * K_σ^6 / r^7)
+      # potential energy due to atoms i and j
+      e_ij  = (4.0 * K_ε * (        K_σ^12 / r^12 -       K_σ^6 / r^6)) * 0.5
+      epot += e_ij
+      # acceleration on atom i in x, y, and z-axis
+      for k in 1:K_xyz
+        iatom.acc[k] += d_ij[k] * f_ij / iatom.mass / r
+      end
+    end # end of j atom
+  end # end of i atom
+  return epot
+end
+
+"""
+    update_posvel!(md_sim, argon_box)
+
+Update the positions and velocities by using the velocity Verlet algorithm and also
+compute the potential energy and acceleration on each atom at the new position.
+
+Computational scaling:
+
+The for-loops in this function scale linearly, i.e., O(N), where N is the number of atoms,
+to update the atomic positions and velocities. However, the overall computational cost
+scales O(N²), since the potential energy and acceleration must be computed for all atoms.
+
+More details in Molecular Modelling: Principles and Applications, A. R. Leach, 2001:
+- See Eqs. (7.14) to (7.17) in 7.3.1 Finite Difference Methods
+"""
+function update_posvel!(md_sim, argon_box)
+  #
+  # Update the positions and velocities of argon atoms
+  #
+  # Note: The Verlet algorithm updates the velocities through a two-half-step procedure.
+  Δt = md_sim.delta_t
+  for (i, iatom) in enumerate(argon_box)
+    for k in 1:K_xyz
+      iatom.vel[k] += Δt * iatom.acc[k] / K_2mvv # 1st half-step update
+      iatom.pos[k] += Δt * iatom.vel[k]
+      iatom.acc[k]  = 0.0
+    end
+  end
+  start_pot = time_ns()
+  epot = calc_epot_acc!(md_sim, argon_box)
+  stop_pot = time_ns()
+  for (i, iatom) in enumerate(argon_box)
+    for k in 1:K_xyz
+      iatom.vel[k] += Δt * iatom.acc[k] / K_2mvv # 2nd half-step update
+    end
+  end
+  return epot, stop_pot - start_pot
+end
+
+"""
+    run_ArgonMD(n, md_steps)
+
+Perform molecular dynamics (MD) simulation of liquid argon in a cubic box with periodic
+boundary conditions, using the Lennard-Jones potential to model atomic interactions.
+`n` is the number of atoms in the simulation box. `md_steps` is the number of MD steps.
+"""
+function run_ArgonMD(n, md_steps)
+  #
+  # ArgonMD.jl
+  #
+  println(Logo)
+  println(Headline)
+  flush(stdout)
+  #
+  # Prepare the simulation
+  #
+  md_sim    = MDsetup(n_atoms = n,
+                      n_steps = md_steps)   # set up the MD simulation
+  argon_box = ArAtom[]                      # a cubic box containing argon atoms
+  rij_min   = setup_box!(md_sim, argon_box) # set up the MD simulation box
+  v         = md_sim.len_box * 1.0e-8       # box length in cm
+  v         = v * v * v                     # box volume in cm³
+  ρ         = K_m * n / (K_NA * v)          # density of liquid argon in g·cm⁻³
+  walltime  = Profiling()                   # initialize walltime
+  @printf("\n")
+  @printf("- number of Ar  atoms: %8d\n",          md_sim.n_atoms)
+  @printf("- length of cubic box: %8.3f Å\n",      md_sim.len_box)
+  @printf("- density of the  box: %8.3f g·cm⁻³\n", ρ             )
+  @printf("- minimal pairwise  r: %8.3f Å\n",      rij_min       )
+  @printf("- MD simulation steps: %8d\n",          md_sim.n_steps)
+  @printf("\n")
+  @printf("%6s %12s %20s %20s %20s", "Step", "T [K]", "Eₖ [kcal/mol]", "Eₚₒₜ [kcal/mol]", "Eₜₒₜ [kcal/mol]")
+  @printf("%18s%18s%18s%18s", "t_kin [sec]", "t_pot [sec]", "t_update [sec]", "t_MD_step [sec]")
+  flush(stdout)
+  #
+  # Initial MD step
+  #
+  # - Compute the potential energy and acceleration
+  t1 = time_ns()
+  epot = calc_epot_acc!(md_sim, argon_box)
+  # - Compute the kinetic energy and temperature
+  t2 = time_ns()
+  ekin, temp = calc_ekin_temp(md_sim, argon_box)
+  t3 = time_ns()
+  walltime.kin = t3 - t2
+  walltime.pot = t2 - t1
+  md_print_timing(md_sim, 0, temp, ekin, epot, walltime)
+  #
+  # Run the MD simulation of liquid argon
+  #
+  start_time = time_ns() * 1.0e-9
+  for istep in 1:md_sim.n_steps
+    # - Update the positions and velocities of argon atoms
+    t1 = time_ns()
+    epot, walltime.pot = update_posvel!(md_sim, argon_box)
+    # - Compute the kinetic energy and temperature
+    t2 = time_ns()
+    ekin, temp = calc_ekin_temp(md_sim, argon_box)
+    t3 = time_ns()
+    walltime.kin    = t3 - t2
+    walltime.update = t2 - t1 - walltime.pot
+    walltime.mdstep = t3 - t1
+    md_print_timing(md_sim, istep, temp, ekin, epot, walltime)
+  end
+  stop_time = time_ns() * 1.0e-9
+  @printf("\n")
+  @printf("\nMD Simulation Done!\n")
+  @printf("\n")
+  @printf("- walltime for %d MD steps: %10.3f sec\n", md_sim.n_steps, stop_time - start_time)
+  @printf("\n")
+  flush(stdout)
+end
+
+end # module Serial_02

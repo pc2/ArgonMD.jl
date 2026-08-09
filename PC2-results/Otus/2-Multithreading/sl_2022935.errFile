@@ -1,0 +1,17 @@
+CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
+cpu-bind=MASK - cn0702, task  0  0 [4172973]: mask |BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB||||BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB|BBBBBBBB| set
+Running "module reset". Resetting modules to system default. The following $MODULEPATH directories have been removed: None
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`
+  Activating project at `/scratch/pc2-mitarbeiter/xw/me/ArgonMD.jl`

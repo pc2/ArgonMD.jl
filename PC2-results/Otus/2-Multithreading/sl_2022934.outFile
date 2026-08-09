@@ -1,0 +1,1305 @@
+#
+# CPU Info
+#
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  192
+On-line CPU(s) list:                     0-191
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9655 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      1
+Core(s) per socket:                      96
+Socket(s):                               2
+Stepping:                                1
+BogoMIPS:                                5199.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d debug_swap amd_lbr_pmc_freeze
+L1d cache:                               9 MiB (192 instances)
+L1i cache:                               6 MiB (192 instances)
+L2 cache:                                192 MiB (192 instances)
+L3 cache:                                768 MiB (24 instances)
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-95
+NUMA node1 CPU(s):                       96-191
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Reduced Speculation
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+#
+# Julia Info
+#
+Julia Version 1.12.6
+Commit 15346901f00 (2026-04-09 19:20 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 192 × AMD EPYC 9655 96-Core Processor
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, znver5)
+  GC: Built with stock GC
+Threads: 1 default, 1 interactive, 1 GC (on 192 virtual cores)
+Environment:
+  JULIA_CUDA_MEMORY_POOL = none
+  JULIA_LOAD_PATH = :/opt/software/pc2/EB-SW/software/JuliaHPC/1.12.6-foss-2025a
+  JULIA_DEPOT_PATH = /scratch/pc2-mitarbeiter/xw/mybin/.julia-otus
+  LD_LIBRARY_PATH = /opt/software/pc2/EB-SW/software/JuliaHPC/1.12.6-foss-2025a/lib:/opt/software/pc2/EB-SW/software/ScaLAPACK/2.2.2-gompi-2025a-fb/lib:/opt/software/pc2/EB-SW/software/FFTW.MPI/3.3.10-gompi-2025a/lib:/opt/software/pc2/EB-SW/software/FFTW/3.3.10-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/FlexiBLAS/3.4.5-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/AOCL-BLAS/5.1-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenBLAS/0.3.29-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenMPI/5.0.7-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/UCC/1.3.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/PRRTE/3.0.8-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/PMIx/5.0.6-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libfabric/2.0.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/UCX/1.18.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libevent/2.1.12-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenSSL/3/lib64:/opt/software/pc2/EB-SW/software/hwloc/2.11.2-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libpciaccess/0.18.1-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libxml2/2.13.4-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/XZ/5.6.3-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/numactl/2.0.19-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/binutils/2.42-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/zlib/1.3.1-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/GCCcore/14.2.0/lib64:/opt/software/slurm/25.11.5-1/lib
+
+# Serial_12 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_12: Serial code based on 10 with minimized arithmetic operations
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.596e-04            93.990               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         2.053e-04            93.950         1.390e-03            93.952
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.757e-04            93.986         1.389e-03            93.987
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         2.025e-04            94.007         1.216e-03            94.008
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.820e-04            93.997         1.187e-03            93.998
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.095e-04            93.979         1.179e-03            93.980
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.999e-04            93.979         1.191e-03            93.980
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    563.936 sec
+
+
+# Multithreaded_01 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 1
+number of chunks to divide atoms: 1
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.354e-02            94.961               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         2.141e-04            94.951         3.716e-02            94.988
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.996e-04            94.971         1.489e-03            94.973
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.597e-04            94.959         1.180e-03            94.960
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.482e-04            95.208         1.140e-03            95.210
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.241e-04            95.073         1.168e-03            95.074
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.210e-04            94.984         1.067e-03            94.985
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    570.219 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 24
+number of chunks to divide atoms: 24
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.345e-02            25.999               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.758e-04            27.246         4.077e-02            27.287
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         2.445e-04            28.377         1.143e-03            28.378
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         4.540e-03            41.350         5.905e-03            41.360
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.368e-03            44.260         8.315e-03            44.272
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.336e-03            45.804         8.533e-03            45.816
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.188e-04            50.447         4.809e-03            50.452
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    237.597 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 48
+number of chunks to divide atoms: 48
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.385e-02             7.936               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         3.923e-04            11.872         4.133e-02            11.914
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         4.613e-04            16.893         2.224e-03            16.896
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         2.437e-04            18.335         1.185e-03            18.336
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         9.079e-04            13.610         1.552e-03            13.612
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.017e-04            17.273         1.145e-03            17.275
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         3.727e-04            22.644         2.826e-03            22.647
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    100.713 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 96
+number of chunks to divide atoms: 96
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.419e-02             6.703               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         4.354e-03            12.101         4.042e-02            12.146
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         8.793e-03            14.215         1.902e-02            14.243
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.045e-03            16.699         1.093e-02            16.711
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         9.573e-04            15.988         1.027e-02            15.999
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.585e-02            11.852         3.275e-02            11.901
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         7.375e-04            15.149         2.208e-02            15.172
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     86.202 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 192
+number of chunks to divide atoms: 192
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         6.991e-02             2.457               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         8.184e-02             8.298         1.450e-01             8.525
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         7.218e-02             9.565         1.547e-01             9.792
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         7.295e-02             6.789         1.457e-01             7.008
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         7.286e-02             8.264         1.473e-01             8.484
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         7.326e-02             7.472         1.480e-01             7.693
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         7.245e-02             6.875         1.476e-01             7.095
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     48.632 sec
+
+
+# Multithreaded_01 (with 10x chunks) is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 1
+number of chunks to divide atoms: 10
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.339e-02            95.239               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.665e-04            95.222         3.736e-02            95.259
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.572e-04            95.227         1.471e-03            95.228
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.596e-04            95.188         1.294e-03            95.189
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.611e-04            95.176         1.325e-03            95.177
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.627e-04            95.367         1.326e-03            95.369
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.596e-04            95.203         1.335e-03            95.205
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    571.457 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 24
+number of chunks to divide atoms: 240
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.405e-02            13.315               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         8.269e-04            14.831         4.175e-02            14.873
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         7.351e-04            14.310         2.374e-03            14.313
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         7.192e-04            13.355         2.072e-03            13.358
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         6.656e-04            14.066         2.168e-03            14.069
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         7.337e-04            13.288         2.817e-03            13.291
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         7.618e-04            11.580         1.681e-03            11.583
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     81.519 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 48
+number of chunks to divide atoms: 480
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.784e-02             7.790               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.882e-03             8.353         4.106e-02             8.396
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.731e-03             7.900         7.657e-03             7.910
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.693e-03             7.514         4.563e-03             7.520
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.739e-03             7.141         3.565e-03             7.146
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.755e-03             7.616         3.770e-03             7.622
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.625e-03             6.904         4.596e-03             6.910
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     45.535 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 96
+number of chunks to divide atoms: 960
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.384e-02             5.049               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.707e-01             5.219         4.170e-02             5.432
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.742e-01             4.802         3.100e-01             5.286
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.789e-01             4.466         3.296e-01             4.974
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.867e-01             4.329         3.381e-01             4.854
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.589e-01             4.326         3.095e-01             4.794
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.669e-01             4.656         3.323e-01             5.155
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     30.527 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_01: Multithreaded code using `@spawn` with atomic operations and lock to avoid race conditions
+!
+
+
+number of Julia  worker  threads: 192
+number of chunks to divide atoms: 1920
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         7.247e-01             4.212               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         7.230e-01             4.693         1.444e+00             6.860
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         7.160e-01             4.112         1.441e+00             6.269
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         7.182e-01             4.574         1.422e+00             6.715
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         7.265e-01             3.930         1.444e+00             6.100
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         7.307e-01             4.390         1.460e+00             6.581
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         7.143e-01             3.975         1.451e+00             6.140
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     38.695 sec
+
+
+# Multithreaded_02 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_02: Multithreaded code using `@threads :static` without using lock
+!
+
+
+number of Julia  worker  threads: 1
+number of chunks to divide atoms: 1
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.195e-02            94.254               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         1.980e-04            94.070         6.092e-02            94.131
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.941e-04            94.052         1.435e-03            94.054
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.616e-04            94.037         1.201e-03            94.038
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.610e-04            94.048         1.172e-03            94.049
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.198e-04            94.076         1.246e-03            94.078
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.433e-04            94.030         1.220e-03            94.031
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    564.408 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_02: Multithreaded code using `@threads :static` without using lock
+!
+
+
+number of Julia  worker  threads: 24
+number of chunks to divide atoms: 24
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.861e-02             7.879               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.603e-04             7.702         5.457e-02             7.756
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.402e-04             7.705         1.017e-03             7.706
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         2.980e-04             7.705         7.376e-04             7.706
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.320e-04             7.719         8.176e-04             7.720
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.003e-04             7.772         7.476e-04             7.773
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         4.262e-05             7.683         6.080e-04             7.684
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     46.376 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_02: Multithreaded code using `@threads :static` without using lock
+!
+
+
+number of Julia  worker  threads: 48
+number of chunks to divide atoms: 48
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.809e-02             4.097               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         2.139e-04             3.936         5.693e-02             3.993
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         2.747e-04             3.953         7.625e-04             3.954
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         2.507e-04             3.923         7.186e-04             3.924
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         2.357e-04             3.920         6.493e-04             3.921
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.246e-04             3.919         6.107e-04             3.920
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         2.230e-04             3.922         6.710e-04             3.923
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     23.664 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_02: Multithreaded code using `@threads :static` without using lock
+!
+
+
+number of Julia  worker  threads: 96
+number of chunks to divide atoms: 96
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.682e-02             2.212               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         3.839e-04             2.033         5.696e-02             2.090
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         3.028e-04             2.041         7.651e-04             2.043
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         3.042e-04             2.048         7.477e-04             2.049
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.025e-04             2.051         7.010e-04             2.052
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         3.027e-04             2.051         6.662e-04             2.052
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         3.040e-04             2.051         6.716e-04             2.052
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     12.367 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_02: Multithreaded code using `@threads :static` without using lock
+!
+
+
+number of Julia  worker  threads: 192
+number of chunks to divide atoms: 192
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.940e-02             1.384               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         7.081e-04             1.232         5.750e-02             1.290
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         6.100e-04             1.230         1.312e-03             1.232
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         6.179e-04             1.231         1.260e-03             1.233
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         6.597e-04             1.247         1.298e-03             1.249
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         6.415e-04             1.236         1.353e-03             1.238
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         6.221e-04             1.245         1.295e-03             1.247
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      7.520 sec
+
+
+# Multithreaded_03 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_03: Multithreaded code using `@threads :static` with a cyclic scheduler to balance workload
+!
+
+
+number of Julia worker threads: 1
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.243e-02            95.206               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         1.903e-04            95.018         6.081e-02            95.079
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.612e-04            95.027         1.389e-03            95.029
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.477e-04            95.041         1.195e-03            95.042
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.490e-04            95.012         1.171e-03            95.013
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.477e-04            94.999         1.179e-03            95.000
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.483e-04            95.038         1.170e-03            95.039
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    570.230 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_03: Multithreaded code using `@threads :static` with a cyclic scheduler to balance workload
+!
+
+
+number of Julia worker threads: 24
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.886e-02             5.429               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         6.015e-05             4.051         5.680e-02             4.108
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         3.548e-05             4.003         4.995e-04             4.004
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         4.199e-05             4.004         4.169e-04             4.004
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.717e-05             4.004         3.758e-04             4.004
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.125e-05             4.004         3.807e-04             4.004
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         3.669e-05             4.003         3.751e-04             4.004
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     24.161 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_03: Multithreaded code using `@threads :static` with a cyclic scheduler to balance workload
+!
+
+
+number of Julia worker threads: 48
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.865e-02             2.454               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.292e-04             2.018         5.462e-02             2.073
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.732e-04             2.019         5.639e-04             2.019
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.902e-04             2.019         5.016e-04             2.020
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.814e-04             2.019         5.117e-04             2.020
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.727e-04             2.019         5.240e-04             2.019
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.793e-04             2.019         5.089e-04             2.019
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     12.201 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_03: Multithreaded code using `@threads :static` with a cyclic scheduler to balance workload
+!
+
+
+number of Julia worker threads: 96
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.989e-02             1.742               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         3.927e-04             1.262         5.542e-02             1.318
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         2.882e-04             1.340         8.821e-04             1.341
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         3.212e-04             1.162         7.617e-04             1.163
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.105e-04             1.166         7.487e-04             1.167
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         3.154e-04             1.308         7.980e-04             1.309
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         2.751e-04             1.275         7.196e-04             1.276
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      7.603 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_03: Multithreaded code using `@threads :static` with a cyclic scheduler to balance workload
+!
+
+
+number of Julia worker threads: 192
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.898e-02             1.120               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         6.795e-04             0.894         5.540e-02             0.950
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         6.360e-04             0.771         1.388e-03             0.773
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         6.285e-04             0.907         1.348e-03             0.909
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         6.407e-04             0.858         1.323e-03             0.860
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         6.287e-04             0.790         1.305e-03             0.792
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         6.692e-04             0.832         1.309e-03             0.834
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      5.149 sec
+
+
+# Multithreaded_04 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_04: Multithreaded code using `@threads :static` with a static balanced scheduler
+!
+
+
+number of Julia worker threads: 1
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.218e-02            94.260               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         1.412e-04            94.124         6.091e-02            94.185
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.352e-04            94.119         1.343e-03            94.121
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.512e-04            94.116         1.129e-03            94.117
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.473e-04            94.107         1.156e-03            94.108
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.418e-04            94.117         1.199e-03            94.119
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.221e-04            94.102         1.198e-03            94.103
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    564.781 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_04: Multithreaded code using `@threads :static` with a static balanced scheduler
+!
+
+
+number of Julia worker threads: 24
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.961e-02             4.600               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         5.345e-05             3.946         5.348e-02             4.000
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         3.067e-05             3.947         4.580e-04             3.947
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         3.734e-05             3.946         3.758e-04             3.947
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.218e-05             3.946         3.737e-04             3.947
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.301e-05             3.947         3.947e-04             3.947
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         5.020e-05             3.947         3.972e-04             3.947
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     23.763 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_04: Multithreaded code using `@threads :static` with a static balanced scheduler
+!
+
+
+number of Julia worker threads: 48
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.671e-02             2.839               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.548e-04             2.015         5.694e-02             2.072
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.716e-04             2.014         5.235e-04             2.015
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.658e-04             2.015         4.995e-04             2.015
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.768e-04             2.014         4.965e-04             2.015
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.782e-04             2.015         5.087e-04             2.016
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.671e-04             2.015         5.035e-04             2.016
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     12.180 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_04: Multithreaded code using `@threads :static` with a static balanced scheduler
+!
+
+
+number of Julia worker threads: 96
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.994e-02             1.691               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         3.987e-04             1.343         5.697e-02             1.400
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         3.406e-04             1.166         7.624e-04             1.167
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         3.181e-04             1.214         6.981e-04             1.215
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.320e-04             1.167         7.178e-04             1.168
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.812e-04             1.405         7.094e-04             1.406
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         3.264e-04             1.375         6.596e-04             1.376
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      7.764 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_04: Multithreaded code using `@threads :static` with a static balanced scheduler
+!
+
+
+number of Julia worker threads: 192
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.967e-02             1.132               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         6.277e-04             0.766         5.389e-02             0.820
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         5.695e-04             0.766         1.249e-03             0.768
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         5.739e-04             0.764         1.159e-03             0.765
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         5.664e-04             0.764         1.188e-03             0.765
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         5.542e-04             0.820         1.193e-03             0.822
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         5.592e-04             0.913         1.188e-03             0.914
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      4.885 sec
+
+
+# Multithreaded_05 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_05: Multithreaded code using `@threads :static` with a dynamic balanced scheduler
+!
+
+
+number of Julia worker threads: 1
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.098e-02            94.772               ---               ---
+     1        0.000       1.77871189e-03      -6.97172292e+05      -6.97172290e+05         1.676e-04            94.612         6.065e-02            94.673
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         2.301e-04            94.618         1.416e-03            94.620
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         2.063e-04            94.588         1.301e-03            94.589
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         2.239e-04            94.630         1.265e-03            94.632
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         2.218e-04            94.638         1.288e-03            94.640
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         2.314e-04            94.611         1.307e-03            94.613
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:    567.794 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_05: Multithreaded code using `@threads :static` with a dynamic balanced scheduler
+!
+
+
+number of Julia worker threads: 24
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.864e-02             4.305               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         4.373e-05             3.958         5.452e-02             4.012
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         4.028e-05             3.958         4.629e-04             3.958
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         4.223e-05             3.957         3.517e-04             3.958
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.898e-05             3.957         3.833e-04             3.958
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.503e-05             3.957         3.765e-04             3.958
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         4.233e-05             3.957         3.790e-04             3.958
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     23.830 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_05: Multithreaded code using `@threads :static` with a dynamic balanced scheduler
+!
+
+
+number of Julia worker threads: 48
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         2.062e-02             2.246               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         1.121e-04             2.000         5.446e-02             2.055
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         1.700e-04             2.001         5.583e-04             2.002
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         1.685e-04             2.000         4.478e-04             2.001
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         1.739e-04             2.001         4.563e-04             2.001
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         1.608e-04             2.001         4.619e-04             2.002
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         1.537e-04             2.001         5.085e-04             2.002
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:     12.092 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_05: Multithreaded code using `@threads :static` with a dynamic balanced scheduler
+!
+
+
+number of Julia worker threads: 96
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.888e-02             1.321               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         4.481e-04             1.139         5.588e-02             1.195
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         3.837e-04             1.132         8.871e-04             1.133
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         4.349e-04             1.133         8.557e-04             1.134
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         3.745e-04             1.139         8.313e-04             1.140
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         4.845e-04             1.138         8.015e-04             1.139
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         3.337e-04             1.138         8.165e-04             1.139
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      6.912 sec
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Multithreaded_05: Multithreaded code using `@threads :static` with a dynamic balanced scheduler
+!
+
+
+number of Julia worker threads: 192
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:   524288
+- length of cubic box:  292.110 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.606 Å
+- MD simulation steps:        6
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.97172290e+05      -6.97172290e+05         1.853e-02             0.999               ---               ---
+     1        0.000       1.77871189e-03      -6.97172291e+05      -6.97172290e+05         6.457e-04             0.797         5.572e-02             0.853
+     2        0.000       7.11448940e-03      -6.97172297e+05      -6.97172290e+05         5.718e-04             0.771         1.270e-03             0.773
+     3        0.000       1.60062582e-02      -6.97172306e+05      -6.97172290e+05         5.579e-04             0.776         1.163e-03             0.778
+     4        0.000       2.84522283e-02      -6.97172318e+05      -6.97172290e+05         5.675e-04             0.772         1.174e-03             0.774
+     5        0.000       4.44498945e-02      -6.97172334e+05      -6.97172290e+05         5.748e-04             0.772         1.182e-03             0.774
+     6        0.000       6.39960373e-02      -6.97172354e+05      -6.97172290e+05         5.923e-04             0.773         1.189e-03             0.774
+
+MD Simulation Done!
+
+- walltime for 6 MD steps:      4.756 sec
+

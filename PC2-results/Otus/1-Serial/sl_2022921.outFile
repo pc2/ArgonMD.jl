@@ -1,0 +1,536 @@
+#
+# CPU Info
+#
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  192
+On-line CPU(s) list:                     0-191
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9655 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      1
+Core(s) per socket:                      96
+Socket(s):                               2
+Stepping:                                1
+BogoMIPS:                                5199.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d debug_swap amd_lbr_pmc_freeze
+L1d cache:                               9 MiB (192 instances)
+L1i cache:                               6 MiB (192 instances)
+L2 cache:                                192 MiB (192 instances)
+L3 cache:                                768 MiB (24 instances)
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-95
+NUMA node1 CPU(s):                       96-191
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Reduced Speculation
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+#
+# Julia Info
+#
+Julia Version 1.12.6
+Commit 15346901f00 (2026-04-09 19:20 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 192 × AMD EPYC 9655 96-Core Processor
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, znver5)
+  GC: Built with stock GC
+Threads: 1 default, 1 interactive, 1 GC (on 192 virtual cores)
+Environment:
+  JULIA_CUDA_MEMORY_POOL = none
+  JULIA_LOAD_PATH = :/opt/software/pc2/EB-SW/software/JuliaHPC/1.12.6-foss-2025a
+  JULIA_DEPOT_PATH = /scratch/pc2-mitarbeiter/xw/mybin/.julia-otus
+  LD_LIBRARY_PATH = /opt/software/pc2/EB-SW/software/JuliaHPC/1.12.6-foss-2025a/lib:/opt/software/pc2/EB-SW/software/ScaLAPACK/2.2.2-gompi-2025a-fb/lib:/opt/software/pc2/EB-SW/software/FFTW.MPI/3.3.10-gompi-2025a/lib:/opt/software/pc2/EB-SW/software/FFTW/3.3.10-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/FlexiBLAS/3.4.5-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/AOCL-BLAS/5.1-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenBLAS/0.3.29-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenMPI/5.0.7-GCC-14.2.0/lib:/opt/software/pc2/EB-SW/software/UCC/1.3.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/PRRTE/3.0.8-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/PMIx/5.0.6-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libfabric/2.0.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/UCX/1.18.0-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libevent/2.1.12-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/OpenSSL/3/lib64:/opt/software/pc2/EB-SW/software/hwloc/2.11.2-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libpciaccess/0.18.1-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/libxml2/2.13.4-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/XZ/5.6.3-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/numactl/2.0.19-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/binutils/2.42-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/zlib/1.3.1-GCCcore-14.2.0/lib:/opt/software/pc2/EB-SW/software/GCCcore/14.2.0/lib64:/opt/software/slurm/25.11.5-1/lib
+
+# Serial_01 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_01: Baseline for serial implementation
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         7.416e-03           355.161               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         7.136e-03           338.520         2.464e-02           338.551
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         7.137e-03           339.899         2.705e-02           339.933
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         6.841e-03           344.544         2.481e-02           344.576
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         7.070e-03           350.299         2.468e-02           350.331
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         6.892e-03           350.883         2.478e-02           350.915
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         7.072e-03           353.267         2.485e-02           353.299
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         7.098e-03           357.944         2.474e-02           357.976
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         7.063e-03           359.269         2.479e-02           359.301
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         7.061e-03           357.735         2.479e-02           357.767
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         7.087e-03           359.811         2.482e-02           359.843
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:   3512.528 sec
+
+
+# Serial_02 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_02: Serial code with full type stability
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         1.129e-04            12.272               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         9.831e-05            12.213         7.306e-04            12.214
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         9.759e-05            12.223         5.911e-04            12.224
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         9.804e-05            12.227         3.128e-04            12.227
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         9.778e-05            12.216         3.150e-04            12.217
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         9.737e-05            12.219         3.113e-04            12.219
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         9.881e-05            12.210         3.123e-04            12.210
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         9.786e-05            12.216         3.106e-04            12.216
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         9.790e-05            12.229         3.136e-04            12.230
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         9.651e-05            12.234         3.131e-04            12.234
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         9.630e-05            12.231         3.109e-04            12.231
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:    122.252 sec
+
+
+# Serial_03 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_03: Serial code using fixed-size vectors to avoid frequent heap allocations
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         5.504e-05             9.647               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         5.520e-05             9.649         4.401e-04             9.650
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         5.509e-05             9.650         3.266e-04             9.650
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         5.501e-05             9.650         2.734e-04             9.650
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         5.490e-05             9.649         2.744e-04             9.650
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         5.501e-05             9.652         2.732e-04             9.652
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         5.504e-05             9.652         2.764e-04             9.653
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         5.511e-05             9.652         2.731e-04             9.652
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         5.507e-05             9.648         2.731e-04             9.648
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         5.502e-05             9.651         2.731e-04             9.652
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         5.506e-05             9.651         2.731e-04             9.651
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     96.535 sec
+
+
+# Serial_04 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_04: Serial code with an SoA (Structure of Arrays) memory layout
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.161e-05             9.413               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         2.417e-05             9.412         1.317e-04             9.412
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         2.371e-05             9.411         8.354e-05             9.411
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         2.382e-05             9.405         5.849e-05             9.405
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         2.298e-05             9.405         5.789e-05             9.405
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         2.325e-05             9.405         5.843e-05             9.405
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         2.354e-05             9.404         5.787e-05             9.404
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         2.312e-05             9.403         5.746e-05             9.403
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         2.331e-05             9.402         5.760e-05             9.402
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         2.348e-05             9.402         5.643e-05             9.402
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         2.321e-05             9.404         5.705e-05             9.404
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     94.079 sec
+
+
+# Serial_05 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_05: Serial code that exploits pairwise symmetry for accelerations
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.094e-05             4.723               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         2.609e-05             4.724         1.288e-04             4.724
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         2.326e-05             4.724         8.360e-05             4.724
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         2.366e-05             4.723         6.027e-05             4.723
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         2.320e-05             4.722         5.781e-05             4.722
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         2.325e-05             4.720         5.805e-05             4.720
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         2.322e-05             4.720         5.844e-05             4.720
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         2.338e-05             4.719         5.763e-05             4.719
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         2.284e-05             4.719         5.758e-05             4.719
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         2.379e-05             4.719         5.792e-05             4.720
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         2.319e-05             4.721         5.805e-05             4.721
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     47.237 sec
+
+
+# Serial_06 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_06: Serial code with cache blocked memory accesses
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.162e-05             4.710               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         2.556e-05             4.710         1.290e-04             4.710
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         2.432e-05             4.710         8.486e-05             4.710
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         2.338e-05             4.711         6.105e-05             4.711
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         2.346e-05             4.709         5.836e-05             4.710
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         2.332e-05             4.710         5.811e-05             4.710
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         2.380e-05             4.710         5.802e-05             4.710
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         2.382e-05             4.709         5.756e-05             4.709
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         2.337e-05             4.710         5.777e-05             4.710
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         2.351e-05             4.710         5.833e-05             4.711
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         2.321e-05             4.710         5.756e-05             4.710
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     47.126 sec
+
+
+# Serial_08 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_08: Serial code with `@simd` vectorization in a loop containing an if-condition
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.032e-05             1.763               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         1.389e-05             1.763         1.299e-04             1.764
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         1.044e-05             1.764         8.317e-05             1.764
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         1.008e-05             1.764         5.964e-05             1.764
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         9.860e-06             1.763         5.713e-05             1.763
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         9.780e-06             1.764         5.685e-05             1.764
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         9.840e-06             1.763         5.812e-05             1.763
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         9.880e-06             1.763         5.659e-05             1.763
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         9.820e-06             1.764         5.679e-05             1.764
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         9.940e-06             1.763         5.674e-05             1.763
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         9.860e-06             1.763         5.784e-05             1.763
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     17.662 sec
+
+
+# Serial_09 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_09: Serial code with masked SIMD vectorization using `@turbo`
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.101e-05             7.714               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         1.308e-05             7.725         1.360e-04             7.725
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         1.159e-05             7.712         8.574e-05             7.712
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         1.056e-05             7.711         6.426e-05             7.711
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         1.197e-05             7.708         9.060e-05             7.708
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         1.170e-05             7.705         9.140e-05             7.705
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         1.161e-05             7.706         8.878e-05             7.706
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         1.160e-05             7.706         8.244e-05             7.706
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         1.149e-05             7.707         7.187e-05             7.707
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         1.145e-05             7.706         7.193e-05             7.706
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         1.157e-05             7.706         7.547e-05             7.706
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     77.118 sec
+
+
+# Serial_10 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_10: Serial code with masked SIMD vectorization using `@simd`
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         3.999e-05             1.765               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         1.247e-05             1.764         1.280e-04             1.764
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         1.031e-05             1.764         7.987e-05             1.764
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         1.034e-05             1.765         5.760e-05             1.765
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         9.980e-06             1.764         5.669e-05             1.764
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         1.060e-05             1.764         5.606e-05             1.764
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         1.003e-05             1.765         5.597e-05             1.765
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         1.023e-05             1.765         5.571e-05             1.766
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         1.005e-05             1.766         5.605e-05             1.766
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         1.013e-05             1.766         5.608e-05             1.766
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         1.022e-05             1.766         5.568e-05             1.766
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:     17.677 sec
+
+
+# Serial_11 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_11: Serial code based on 08 with minimized arithmetic operations
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         3.999e-05             0.878               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         1.249e-05             0.876         1.278e-04             0.876
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         1.066e-05             0.877         8.262e-05             0.877
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         1.032e-05             0.878         5.601e-05             0.878
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         9.940e-06             0.877         5.520e-05             0.877
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         9.950e-06             0.877         5.555e-05             0.877
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         1.013e-05             0.877         5.514e-05             0.877
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         1.001e-05             0.878         5.602e-05             0.878
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         1.007e-05             0.877         5.706e-05             0.877
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         9.960e-06             0.877         5.471e-05             0.877
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         1.017e-05             0.877         5.476e-05             0.877
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:      8.799 sec
+
+
+# Serial_12 is running ...
+
+
++-------------------------------------+
+|   o                     o   o o-o   |
+|  / \                    |\ /| |  \  |
+| o---o o-o o--o o-o o--o | o | |   o |
+| |   | |   |  | | | |  | |   | |  /  |
+| o   o o   o--o o-o o  o o   o o-o   |
+|              |                      |
+|           o--o                      |
++-------------------------------------+
+
+!
+! Serial_12: Serial code based on 10 with minimized arithmetic operations
+!
+
+Setting up an MD simulation box ...
+
+- number of Ar  atoms:    50000
+- length of cubic box:  133.458 Å
+- density of the  box:    1.395 g·cm⁻³
+- minimal pairwise  r:    3.607 Å
+- MD simulation steps:       10
+
+  Step        T [K]        Eₖ [kcal/mol]      Eₚₒₜ [kcal/mol]      Eₜₒₜ [kcal/mol]       t_kin [sec]       t_pot [sec]    t_update [sec]   t_MD_step [sec]
+     0        0.000       0.00000000e+00      -6.64659790e+04      -6.64659790e+04         4.000e-05             0.872               ---               ---
+     1        0.000       2.53842309e-04      -6.64659793e+04      -6.64659790e+04         1.173e-05             0.872         1.270e-04             0.872
+     2        0.000       1.01532449e-03      -6.64659800e+04      -6.64659790e+04         1.090e-05             0.872         8.507e-05             0.872
+     3        0.000       2.28431230e-03      -6.64659813e+04      -6.64659790e+04         9.870e-06             0.872         5.675e-05             0.872
+     4        0.000       4.06058208e-03      -6.64659831e+04      -6.64659790e+04         1.017e-05             0.872         5.547e-05             0.872
+     5        0.000       6.34382080e-03      -6.64659854e+04      -6.64659790e+04         1.002e-05             0.872         5.552e-05             0.872
+     6        0.000       9.13362620e-03      -6.64659882e+04      -6.64659790e+04         1.013e-05             0.872         5.577e-05             0.872
+     7        0.000       1.24295069e-02      -6.64659915e+04      -6.64659790e+04         1.123e-05             0.871         5.554e-05             0.872
+     8        0.000       1.62308827e-02      -6.64659953e+04      -6.64659790e+04         1.017e-05             0.871         5.512e-05             0.872
+     9        0.000       2.05370846e-02      -6.64659996e+04      -6.64659790e+04         9.820e-06             0.872         5.529e-05             0.872
+    10        0.000       2.53473551e-02      -6.64660044e+04      -6.64659790e+04         1.121e-05             0.872         5.497e-05             0.872
+
+MD Simulation Done!
+
+- walltime for 10 MD steps:      8.743 sec
+
