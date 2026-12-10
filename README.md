@@ -29,6 +29,13 @@ computing on supercomputers.
   ArgonMD.jl achieves **99% parallel efficiency**, demonstrating near-ideal strong scaling
   on 8 compute nodes (1536 CPU cores) of the Otus system at PC2.
 
+## CI and Live Results
+
+The full Otus benchmark sweep runs automatically on every push in the GitLab mirror at https://git.uni-paderborn.de/pc2-ci/julia/ArgonMD.jl.
+Results are cached by content key with hpc-ci, so only changed combinations rerun.
+Figures, a summary CSV, and the raw benchmark logs are published to GitLab Pages at https://pages.uni-paderborn.de/pc2-ci/julia/ArgonMD.jl/.
+The GitLab pipeline result is reported back to GitHub as the `gitlab-ci` commit status check.
+
 ## 🚀 Quick Start
 
 ArgonMD.jl follows a modular design, where each implementation is organized as a Julia

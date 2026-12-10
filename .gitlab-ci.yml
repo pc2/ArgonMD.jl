@@ -1,0 +1,91 @@
+stages: [benchmark, plots, collect, pages]
+
+variables:
+  HPC_CI_PACKAGE_NAME: argonmd
+  HPC_CI_PACKAGE_VERSION: "0.1.0"
+  HPC_CI_STORAGE_DIR: /scratch/pc2-mitarbeiter/papeg/argon-md/storage
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push"
+
+include:
+  - component: $CI_SERVER_FQDN/pc2-ci/hpc-ci-component/matrix-step@ed6f5350c02757102843133cb941a882119847ec
+    inputs:
+      job_name: argonmd
+      stage: benchmark
+      command_files: "ci/run-common.sh ci/run-{BENCH}.sh"
+      matrix_file: ci/matrix.txt
+      source_paths: "src benchmark Project.toml Manifest.toml ci/matrix.txt ci/env.sh ci/run-common.sh ci/run-serial.sh ci/run-mt.sh ci/run-mpi.sh"
+      env_file: ci/env.sh
+      precheck_runner_tag: otus-shell
+      slurm_runner_tag: otus-slurm
+      slurm_parameters: "--nodes={NODES} -A pc2-mitarbeiter --exclusive --time=24:00:00 --partition=normal --collectors=off --clustercockpit=off --switches=1"
+      publish_paths: results
+      extract_paths: "results/*.log"
+      failure_paths: "results/*.log"
+  - component: $CI_SERVER_FQDN/pc2-ci/hpc-ci-component/matrix-step@ed6f5350c02757102843133cb941a882119847ec
+    inputs:
+      job_name: argonmd-plots
+      stage: plots
+      command_files: ci/plot.sh
+      source_paths: "ci/plot.sh ci/parse_results.py ci/make_index.py ci/plots ci/env.sh"
+      env_file: ci/env.sh
+      upstream_inputs: "argonmd,paths=results/*.log,dest=logs,combos=all"
+      precheck_runner_tag: otus-shell
+      slurm_runner_tag: otus-shell
+      publish_paths: "public summary.csv"
+      extract_paths: "public/*.png summary.csv"
+      failure_paths: summary.csv
+  - component: $CI_SERVER_FQDN/pc2-ci/hpc-ci-component/collect@ed6f5350c02757102843133cb941a882119847ec
+    inputs:
+      base_job_name: .argonmd-collect
+      index_glob: argonmd-index.json
+      mode: extracts
+      staging_dir: collected
+  - component: $CI_SERVER_FQDN/pc2-ci/hpc-ci-component/collect@ed6f5350c02757102843133cb941a882119847ec
+    inputs:
+      base_job_name: .argonmd-pages-collect
+      index_glob: "argonmd-index.json argonmd-plots-index.json"
+      mode: both
+      staging_dir: collected
+
+argonmd-summary:
+  extends: .argonmd-collect
+  stage: collect
+  tags:
+    - otus-shell
+  needs:
+    - job: argonmd-precheck
+      artifacts: true
+    - job: argonmd
+  script:
+    - python3 ci/parse_results.py "$HPC_CI_DATA_DIR" summary.csv
+  artifacts:
+    paths:
+      - summary.csv
+
+pages:
+  stage: pages
+  extends: .argonmd-pages-collect
+  tags:
+    - otus-shell
+  needs:
+    - job: argonmd-precheck
+      artifacts: true
+    - job: argonmd
+    - job: argonmd-plots-precheck
+      artifacts: true
+    - job: argonmd-plots
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - mkdir -p public
+    - python3 ci/parse_results.py "$HPC_CI_DATA_DIR/argonmd" public/summary.csv
+    - cp "$HPC_CI_DATA_DIR"/argonmd-plots/*/public/*.png public/
+    - cp -r "$HPC_CI_DATA_DIR/argonmd" public/benchmark-logs
+    - python3 ci/make_index.py public
+  artifacts:
+    paths:
+      - public

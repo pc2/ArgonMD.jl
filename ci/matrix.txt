@@ -1,0 +1,90 @@
+# Matrix for the ArgonMD benchmarks on Otus, the full sweep from the README.
+# Each blank line starts a new group and groups are concatenated.
+# N_ATOMS and MD_STEPS must stay in their own group because lines within a group cross-product.
+# To test another Julia version, add its lang/JuliaHPC module to every JULIA_MODULE line.
+
+# Serial codes on one core, 50000 atoms, 10 MD steps.
+BENCH=serial
+NODES=1
+MODULE=Serial_01,Serial_02,Serial_03,Serial_04,Serial_05,Serial_06,Serial_08,Serial_09,Serial_10,Serial_11,Serial_12
+N_ATOMS=50000
+MD_STEPS=10
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# Serial codes on one core, 100000 atoms, 3 MD steps.
+BENCH=serial
+NODES=1
+MODULE=Serial_01,Serial_02,Serial_03,Serial_04,Serial_05,Serial_06,Serial_08,Serial_09,Serial_10,Serial_11,Serial_12
+N_ATOMS=100000
+MD_STEPS=3
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# Multithreading baseline, the best serial code on one thread, 524288 atoms, 6 MD steps.
+BENCH=mt
+NODES=1
+MODULE=Serial_12
+THREADS=1
+CHUNK_MULT=1
+N_ATOMS=524288
+MD_STEPS=6
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# Multithreaded codes, 524288 atoms, 6 MD steps.
+BENCH=mt
+NODES=1
+MODULE=Multithreaded_01,Multithreaded_02,Multithreaded_03,Multithreaded_04,Multithreaded_05,Multithreaded_06,Multithreaded_07,Multithreaded_08
+THREADS=1,24,48,96,192
+CHUNK_MULT=1
+N_ATOMS=524288
+MD_STEPS=6
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# Multithreaded_01 with ten times more chunks.
+BENCH=mt
+NODES=1
+MODULE=Multithreaded_01
+THREADS=1,24,48,96,192
+CHUNK_MULT=10
+N_ATOMS=524288
+MD_STEPS=6
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# MPI baseline, the best multithreaded code on one node, 4194304 atoms, 16 MD steps.
+BENCH=mpi
+NODES=1
+MODULE=Multithreaded_05
+THREADS=192
+LAUNCHER=plain
+N_ATOMS=4194304
+MD_STEPS=16
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# MPI code, 4194304 atoms, 16 MD steps, one to eight nodes.
+BENCH=mpi
+NODES=1..8
+MODULE=MPI_01
+THREADS=192
+LAUNCHER=srun
+N_ATOMS=4194304
+MD_STEPS=16
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# MPI baseline, the best multithreaded code on one node, 8388608 atoms, 4 MD steps.
+BENCH=mpi
+NODES=1
+MODULE=Multithreaded_05
+THREADS=192
+LAUNCHER=plain
+N_ATOMS=8388608
+MD_STEPS=4
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a
+
+# MPI code, 8388608 atoms, 4 MD steps, one to eight nodes.
+BENCH=mpi
+NODES=1..8
+MODULE=MPI_01
+THREADS=192
+LAUNCHER=srun
+N_ATOMS=8388608
+MD_STEPS=4
+JULIA_MODULE=lang/JuliaHPC/1.12.6-foss-2025a,lang/JuliaHPC/1.13.3-foss-2025a

@@ -1,0 +1,22 @@
+name: GitLab CI status
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  statuses: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GITLAB_PROJECT: pc2-ci/julia/ArgonMD.jl
+      GITLAB_API: https://git.uni-paderborn.de/api/v4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report the GitLab pipeline status on this commit
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash .github/scripts/gitlab-status.sh "$SHA"
